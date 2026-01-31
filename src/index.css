@@ -4,8 +4,8 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #f0f0f0; /* Gris suave para que los recuadros blancos resalten */
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,27 +13,27 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background-color: #f0f0f0;
+  color: rgba(0, 0, 0, 0.87);
+  font-family: inherit;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: none;
 }
+
+a:hover {
+  color: #535bf2;
+} */
 
 button {
   border-radius: 8px;
@@ -43,15 +43,19 @@ button {
   font-weight: 500;
   font-family: inherit;
   background-color: #1a1a1a;
+  color: #fff;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: border-color 0.25s, background-color 0.25s;
 }
+
 button:hover {
   border-color: #646cff;
+  background-color: #333;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
 }
 
 @media (prefers-color-scheme: light) {
@@ -64,5 +68,6 @@ button:focus-visible {
   }
   button {
     background-color: #f9f9f9;
+    color: #000;
   }
 }

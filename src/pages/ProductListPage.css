@@ -1,0 +1,21 @@
+.product-list-page {
+  flex: 1; /* ocupa todo el espacio debajo del Header */
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;            /* espacio entre columnas y filas */
+  row-gap: 1rem;        /* asegura separación vertical entre filas */
+  align-items: start;   /* evita que las tarjetas se estiren verticalmente */
+  flex-grow: 1; /* ocupa el resto de la altura */
+}
+
+/* For large screens show exactly 5 columns */
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr); /* 5 columnas en pantallas anchas */
+  }
+} 

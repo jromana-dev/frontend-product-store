@@ -1,22 +1,16 @@
-import React, { createContext, useState, useMemo } from "react";
+import React, { createContext, useState } from "react";
 
-// Crear el contexto
 export const CartContext = createContext();
 
-// Proveedor del contexto
 export function CartProvider({ children }) {
-  // Estado inicial del carrito
   const [cartCount, setCartCount] = useState(0);
 
-  // Función para actualizar el carrito
   const updateCart = (newCount) => {
     setCartCount(newCount);
   };
 
-  const value = useMemo(() => ({ cartCount, updateCart }), [cartCount, updateCart]);
-
   return (
-    <CartContext.Provider value={value}>
+    <CartContext.Provider value={{ cartCount, updateCart }}>
       {children}
     </CartContext.Provider>
   );

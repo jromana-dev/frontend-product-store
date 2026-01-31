@@ -1,0 +1,33 @@
+.product-item {
+  background-color: #fff;           /* Fondo blanco */
+  border: 1px solid #ccc;           /* Borde gris */
+  border-radius: 8px;               /* Esquinas redondeadas */
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Sombra ligera */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;                 /* No estira la tarjeta verticalmente */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Sombra más visible al pasar el mouse */
+}
+
+.product-item img {
+  width: auto;
+  max-width: 100%;
+  max-height: 120px;    /* limita la altura para que ocupen menos espacio */
+  display: block;
+  margin: 0 auto 0.6rem; /* centra la imagen y separa del texto */
+  object-fit: contain;  /* mantiene la proporción sin recortar */
+  border-radius: 6px; /* Coincide con el borde del contenedor */
+}
+
+.product-item h3,
+.product-item p {
+  margin: 0.3rem 0;
+  color: #000; /* Asegura que el texto sea visible sobre fondo blanco */
+}

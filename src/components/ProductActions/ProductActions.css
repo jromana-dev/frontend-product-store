@@ -1,0 +1,22 @@
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-actions select {
+  margin-left: 0.5rem;
+}
+
+.product-actions button {
+  padding: 0.5rem 1rem;
+  background-color: #0070f3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.product-actions button:hover {
+  background-color: #005bb5;
+}

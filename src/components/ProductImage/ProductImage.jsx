@@ -1,8 +1,13 @@
 import React from "react";
 import "./ProductImage.css";
 
-function ProductImage() {
-  return <div className="product-image">Product Image</div>;
+function ProductImage({ image, model, imgUrl }) {
+  const src = image || imgUrl;
+  return (
+    <div className="product-image">
+      <img src={src} alt={model} />
+    </div>
+  );
 }
 
-export default ProductImage;
+export default ProductImage; 

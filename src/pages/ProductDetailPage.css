@@ -1,0 +1,14 @@
+.product-detail-page {
+  padding: 1rem;
+}
+
+.product-detail-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.product-detail-container > div {
+  flex: 1;
+  min-width: 250px;
+}
