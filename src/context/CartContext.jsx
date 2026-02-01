@@ -1,18 +1,13 @@
-import React, { createContext, useEffect, useState } from "react";
+import React, { useState } from "react";
+import { CartContext } from "./CartContextDefinition";
 import { saveCart, loadCart } from "../utils/cache";
 
-export const CartContext = createContext();
-
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState({ items: [], count: 0 });
-
-  // cargar cache al iniciar
-  useEffect(() => {
+  // Initialize cart from cache
+  const [cart, setCart] = useState(() => {
     const cachedCart = loadCart();
-    if (cachedCart) {
-      setCart(cachedCart);
-    }
-  }, []);
+    return cachedCart || { items: [], count: 0 };
+  });
 
   const updateCart = (apiResponse, payload) => {
     setCart((prevCart) => {
@@ -117,3 +112,6 @@ export function CartProvider({ children }) {
     </CartContext.Provider>
   );
 }
+
+// Re-export for convenience
+export { CartContext };

@@ -117,48 +117,7 @@ function ProductActions({ product }) {
     }
   };
 
-  const createCartAnimation = (fromRect, toRect) => {
-    const particles = 5;
-    for (let i = 0; i < particles; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'cart-particle';
-      particle.style.left = fromRect.left + fromRect.width / 2 + 'px';
-      particle.style.top = fromRect.top + fromRect.height / 2 + 'px';
-      document.body.appendChild(particle);
-
-      const angle = (Math.PI * 2 * i) / particles;
-      const velocity = 3 + Math.random() * 3;
-      const vx = Math.cos(angle) * velocity;
-      const vy = Math.sin(angle) * velocity;
-
-      let x = fromRect.left + fromRect.width / 2;
-      let y = fromRect.top + fromRect.height / 2;
-      let velocityX = vx;
-      let velocityY = vy;
-      const gravity = 0.15;
-
-      const animate = () => {
-        velocityY += gravity;
-        x += velocityX;
-        y += velocityY;
-
-        particle.style.left = x + 'px';
-        particle.style.top = y + 'px';
-
-        const distance = Math.sqrt(
-          Math.pow(x - (toRect.left + toRect.width / 2), 2) +
-          Math.pow(y - (toRect.top + toRect.height / 2), 2)
-        );
-
-        if (distance > 50) {
-          requestAnimationFrame(animate);
-        } else {
-          particle.remove();
-        }
-      };
-      animate();
-    }
-  };
+  // Animation function reserved for future use
 
   if (!colors.length || !storages.length) return null; // aún no hay datos
 

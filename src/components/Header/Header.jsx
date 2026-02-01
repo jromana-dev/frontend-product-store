@@ -11,7 +11,6 @@ function Header() {
   const location = useLocation();
 
   const isProductDetail = location.pathname.startsWith("/product/");
-  const currentLabel = isProductDetail ? "Detalle" : "Productos";
 
   // Cerrar mini carrito al hacer clic fuera
   useEffect(() => {
@@ -27,7 +26,7 @@ function Header() {
 
   return (
     <header className="app-header">
-      <div className="logo">
+      <Link to="/" className="logo">
         <svg className="logo-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -38,8 +37,8 @@ function Header() {
           <circle cx="32" cy="32" r="31" fill="url(#grad)"/>
           <text x="32" y="36" fontFamily="Arial, sans-serif" fontSize="36" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="central">PS</text>
         </svg>
-        <Link to="/">Product Store</Link>
-      </div>
+        <span>Product Store</span>
+      </Link>
 
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         {isProductDetail ? (
