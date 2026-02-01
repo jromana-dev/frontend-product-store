@@ -22,12 +22,14 @@ function ProductListPage() {
 
   return (
     <div className="product-list-page">
-      <SearchBar value={search} onChange={setSearch} />
+      <div className="product-list-content">
+        <SearchBar value={search} onChange={setSearch} />
 
-      <div className="product-grid">
-        {filteredProducts.map((product) => (
-          <ProductItem key={product.id} product={product} />
-        ))}
+        <div className="product-grid">
+          {filteredProducts.map((product) => (
+            <ProductItem key={product.id} product={product} />
+          ))}
+        </div>
       </div>
     </div>
   );

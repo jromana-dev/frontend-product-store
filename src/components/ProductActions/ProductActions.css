@@ -2,32 +2,123 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
 }
 
-.product-actions select {
-  margin-left: 0.5rem;
+.actions-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #1a1a1a;
+  font-weight: 600;
 }
 
-.product-actions button {
-  padding: 0.5rem 1rem;
-  background-color: #0070f3;
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option-label {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.option-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option-button {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.option-button:hover {
+  border-color: #667eea;
+}
+
+.option-button.is-selected {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.option-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.add-to-cart-btn {
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0.25rem;
 }
 
-.product-actions button:hover {
-  background-color: #005bb5;
+.add-to-cart-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
-.product-actions button:disabled {
-  background-color: #cccccc;
+.add-to-cart-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.add-to-cart-btn.is-adding {
+  background: linear-gradient(135deg, #2ed573 0%, #1aa34a 100%);
+  box-shadow: 0 0 20px rgba(46, 213, 115, 0.6);
+  animation: successBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes successBounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.add-to-cart-btn:disabled {
+  background: #cccccc;
   color: #666666;
   cursor: not-allowed;
   opacity: 0.6;
 }
 
-.product-actions button:disabled:hover {
-  background-color: #cccccc;
+.add-to-cart-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Partículas que vuelan al carrito */
+.cart-particle {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.8);
+  z-index: 1000;
 }

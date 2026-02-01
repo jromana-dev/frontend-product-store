@@ -96,6 +96,12 @@ export function CartProvider({ children }) {
     });
   };
 
+  const clearCart = () => {
+    const updatedCart = { items: [], count: 0 };
+    saveCart(updatedCart);
+    setCart(updatedCart);
+  };
+
   return (
     <CartContext.Provider
       value={{
@@ -104,6 +110,7 @@ export function CartProvider({ children }) {
         updateCart,
         changeItemQuantity,
         removeItem,
+        clearCart,
       }}
     >
       {children}

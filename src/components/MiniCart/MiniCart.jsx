@@ -3,7 +3,7 @@ import { CartContext } from "../../context/CartContext";
 import "./MiniCart.css";
 
 function MiniCart() {
-  const { cart, changeItemQuantity, removeItem } = useContext(CartContext);
+  const { cart, changeItemQuantity, removeItem, clearCart } = useContext(CartContext);
   const total = cart.items.reduce((sum, it) => sum + (Number(it.price || 0) * it.quantity), 0);
 
   if (!cart.items.length) {
@@ -54,8 +54,13 @@ function MiniCart() {
       ))}
 
       <div className="mini-cart-footer">
-        <span>Total</span>
-        <span>{total.toFixed(2)} €</span>
+        <div className="mini-cart-total">
+          <span>Total</span>
+          <span>{total.toFixed(2)} €</span>
+        </div>
+        <button className="mini-cart-clear" onClick={clearCart}>
+          Vaciar carrito
+        </button>
       </div>
     </div>
   );

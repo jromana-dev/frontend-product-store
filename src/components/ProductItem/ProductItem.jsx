@@ -11,7 +11,9 @@ function ProductItem({ product }) {
         {product.price ? (
           <p className="price">{product.price} €</p>
         ) : (
-          <p className="out-of-stock">Agotado</p>
+          <div className="out-of-stock-wrapper">
+            <p className="out-of-stock">Agotado</p>
+          </div>
         )}
       </Link>
     </div>

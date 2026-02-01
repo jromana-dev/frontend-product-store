@@ -1,5 +1,5 @@
 import React, { useContext, useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { CartContext } from "../../context/CartContext";
 import MiniCart from "../MiniCart/MiniCart";
 import "./Header.css";
@@ -8,6 +8,10 @@ function Header() {
   const { cartCount } = useContext(CartContext);
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
+  const location = useLocation();
+
+  const isProductDetail = location.pathname.startsWith("/product/");
+  const currentLabel = isProductDetail ? "Detalle" : "Productos";
 
   // Cerrar mini carrito al hacer clic fuera
   useEffect(() => {
@@ -27,16 +31,30 @@ function Header() {
         <Link to="/">Product Store</Link>
       </div>
 
-      <div className="breadcrumbs">
-        <span>Home</span>
-      </div>
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        {isProductDetail ? (
+          <>
+            <Link to="/">Productos</Link>
+            <span className="breadcrumb-separator">/</span>
+            <span className="breadcrumb-current">Detalle</span>
+          </>
+        ) : (
+          <span className="breadcrumb-current">Productos</span>
+        )}
+      </nav>
 
       <div className="cart-wrapper" ref={wrapperRef}>
         <button
           className="cart-button"
           onClick={() => setOpen((prev) => !prev)}
+          aria-label="Carrito de compras"
         >
-          🛒 <span>{cartCount}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span className="cart-badge">{cartCount}</span>
         </button>
 
         {open && <MiniCart />}
