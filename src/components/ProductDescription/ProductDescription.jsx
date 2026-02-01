@@ -1,21 +1,44 @@
 import React from "react";
 import "./ProductDescription.css";
+import { formatCamera } from "../../utils/formatters";
 
 function ProductDescription({ product }) {
   return (
     <div className="product-description">
       <h2>{product.brand} {product.model}</h2>
-      <p>Precio: {product.price} €</p>
-      <p>CPU: {product.cpu}</p>
-      <p>RAM: {product.ram}</p>
-      <p>Sistema Operativo: {product.os}</p>
-      <p>Pantalla: {product.screen}</p>
-      <p>Batería: {product.battery}</p>
-      <p>Cámaras: {product.cameras}</p>
-      <p>Dimensiones: {product.dimensions}</p>
-      <p>Peso: {product.weight}</p>
+      <p><strong>Precio:</strong> {product.price ? `${product.price} €` : "Agotado temporalmente"}</p>
+      <p><strong>CPU:</strong> {product.cpu}</p>
+      <p><strong>Chipset:</strong> {product.chipset}</p>
+      <p><strong>RAM:</strong> {product.ram}</p>
+      <p><strong>Sistema Operativo:</strong> {product.os}</p>
+      <p><strong>Pantalla:</strong> {product.displayResolution}</p>
+      <p><strong>Batería:</strong> {product.battery}</p>
+      <p>
+        <strong>Cámara principal:</strong>{" "}
+        {formatCamera(product.primaryCamera)}
+      </p>
+
+      <p>
+        <strong>Cámara secundaria:</strong>{" "}
+        {formatCamera(product.secondaryCmera)}
+      </p>
+      <p><strong>Dimensiones:</strong> {product.dimentions}</p>
+      <p><strong>Peso:</strong> {product.weight ? `${product.weight} gr` : "No disponible"}</p>
     </div>
   );
 }
 
 export default ProductDescription;
+
+
+// o Marca
+// o Modelo
+// o Precio
+// o CPU
+// o RAM
+// o Sistema Operativo
+// o Resolución de pantalla
+// o Batería
+// o Cámaras
+// o Dimensiones
+// o Peso

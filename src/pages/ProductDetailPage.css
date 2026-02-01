@@ -1,14 +1,35 @@
 .product-detail-page {
   padding: 1rem;
-}
-
-.product-detail-container {
   display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
+  flex-direction: column;
 }
 
-.product-detail-container > div {
-  flex: 1;
-  min-width: 250px;
+.back-link {
+  margin-bottom: 1rem;
+  text-decoration: none;
+  color: #646cff;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: #535bf2;
+}
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* dos columnas */
+  gap: 2rem;
+}
+
+.product-detail-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Responsive para móvil */
+@media (max-width: 768px) {
+  .product-detail-grid {
+    grid-template-columns: 1fr; /* una columna en móvil */
+  }
 }
