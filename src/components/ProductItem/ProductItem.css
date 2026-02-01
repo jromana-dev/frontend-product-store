@@ -31,3 +31,13 @@
   margin: 0.3rem 0;
   color: #000; /* Asegura que el texto sea visible sobre fondo blanco */
 }
+
+.product-item .price {
+  font-weight: 700;
+}
+
+.product-item .out-of-stock {
+  color: #d9534f; /* rojo suave */
+  font-weight: 700;
+}
+

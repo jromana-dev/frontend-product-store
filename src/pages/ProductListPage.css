@@ -16,6 +16,6 @@
 /* For large screens show exactly 5 columns */
 @media (min-width: 1200px) {
   .product-grid {
-    grid-template-columns: repeat(5, 1fr); /* 5 columnas en pantallas anchas */
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas en pantallas anchas */
   }
 } 

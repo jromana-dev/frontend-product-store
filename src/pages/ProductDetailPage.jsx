@@ -36,8 +36,7 @@ function ProductDetailPage() {
         <ProductImage image={product.imgUrl} />
         <div className="product-detail-info">
           <ProductDescription product={product} />
-          <ProductActions product={product} />
-          {/* <ProductActions product={product} updateCart={updateCart} /> */}
+          <ProductActions product={product} handleAddToCart={handleAddToCart} />
         </div>
       </div>
     </div>

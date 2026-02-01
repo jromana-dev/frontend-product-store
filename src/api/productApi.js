@@ -40,3 +40,17 @@ export async function getProductById(id) {
     return null;
   }
 }
+
+export async function addToCart(id, colorCode, storageCode) {
+  const res = await fetch(`${API_BASE}/cart`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id,
+      colorCode,
+      storageCode,
+    }),
+  });
+
+  return res.json(); // devuelve { count: N }
+}

@@ -13,8 +13,11 @@ function ProductActions({ product }) {
   const [color, setColor] = useState(colors[0]?.code || 0);
   const [storage, setStorage] = useState(storages[0]?.code || 0);
 
+  const isAvailable = Boolean(product?.price);
+
   const handleAddToCart = async () => {
-    if (!product || !color || !storage) return;
+    // No permitimos añadir si falta información o no hay precio
+    if (!product || !color || !storage || !isAvailable) return;
 
     const response = await addToCart({
       id: product.id,
@@ -22,7 +25,25 @@ function ProductActions({ product }) {
       storageCode: storage,
     });
 
-    updateCart(response.count);
+    // Guardamos items completos para MiniCart (incluye nombres de color/almacenamiento)
+    const selectedColor = colors.find((c) => c.code === color);
+    const selectedStorage = storages.find((s) => s.code === storage);
+
+    const newCartItem = {
+      id: product.id,
+      brand: product.brand,
+      model: product.model,
+      name: `${product.brand} ${product.model}`,
+      colorCode: color,
+      colorName: selectedColor?.name || null,
+      storageCode: storage,
+      storageName: selectedStorage?.name || selectedStorage?.size || null,
+      price: product.price,
+      image: product.imgUrl,
+      quantity: 1,
+    };
+
+    updateCart(response.count, newCartItem);
   };
 
   if (!colors.length || !storages.length) return null; // aún no hay datos
@@ -47,7 +68,12 @@ function ProductActions({ product }) {
         </select>
       </div>
 
-      <button onClick={handleAddToCart}>Añadir al carrito</button>
+      <button 
+        onClick={handleAddToCart} 
+        disabled={!isAvailable}
+      >
+        Añadir al carrito
+      </button>
     </div>
   );
 }
